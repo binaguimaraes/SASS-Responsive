@@ -2,8 +2,16 @@ $cor-fundo: #D8B99A;
 $cor-marrom: #493323;
 $cor-hover: #A66A45;
 $cor-branco: #ffffff;
-
 $fonte-principal: 'Gaegu', sans-serif;
+$espaciado-base: 5px;
+$breakpoint-tablet: 1024px;
+$breakpoint-movil: 600px;
+$menus: menu-izq, menu-drch;
+
+
+@function espacio($multiplicador) {
+    @return $espaciado-base * $multiplicador;
+}
 
 * {
     margin: 0;
@@ -35,8 +43,8 @@ nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    gap: 15px;
-    padding: 25px;
+    gap: espacio(3);
+    padding: espacio(5);
     height: 100%;
 
     a {
@@ -123,7 +131,7 @@ search {
     display: none;
 }
 
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: $breakpoint-tablet) {
 
     nav {
         display: grid;
@@ -147,10 +155,6 @@ search {
             display: flex;
             align-items: center;
             gap: 30px;
-
-            li:not(.tablet-visible) {
-                display: none;
-            }
         }
     }
 
@@ -170,10 +174,6 @@ search {
         ul {
             grid-column: 4;
             margin-right: -30px;
-
-            li:not(.tablet-visible) {
-                display: none;
-            }
         }
     }
 
@@ -188,7 +188,7 @@ search {
     }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: $breakpoint-movil) {
 
     nav {
         grid-template-columns: auto minmax(0, 1fr) auto;
@@ -213,13 +213,6 @@ search {
 
     .menu-hamburguesa {
         grid-column: 3;
-    }
-
-    .menu-izq,
-    .menu-drch {
-        ul {
-            display: none;
-        }
     }
 
     #search-btt {
@@ -251,5 +244,27 @@ footer {
 .footer-links {
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: espacio(5);
+}
+
+@each $menu in $menus {
+    @media screen and (max-width: $breakpoint-tablet) {
+        .#{$menu} {
+            ul {
+                li:not(.tablet-visible) {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@each $menu in $menus {
+    @media screen and (max-width: $breakpoint-movil) {
+        .#{$menu} {
+            ul {
+                display: none;
+            }
+        }
+    }
 }
