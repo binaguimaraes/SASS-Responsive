@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
-    <title>Hogar</title>
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+
 <body>
     <header>
         <nav>
-            <div class = "menu-izq">
-                <div class = "logo"> <img src="images/logo.png" alt="logo gato"></div>
+            <div class="menu-izq">
+                <div class="logo"> <img src="images/logo.png" alt="logo gato"></div>
                 <ul>
                     <li class="tablet-visible"><a href="index.html">Hogar</a></li>
                     <li class="tablet-visible"><a href="productos.html">Productos</a></li>
                     <li><a href="vegano.html">Vegano</a></li>
-                <li><a href="cafeteria.html">Cafeteria</a></li>
+                    <li><a href="cafeteria.html">Cafeteria</a></li>
                 </ul>
             </div>
-            <search><input type="search"><button id="search-btt"><img src="images/lupa.png" alt="lupa"></button></search>
-            <div class = "menu-drch">
+            <search><input type="search"><button id="search-btt"><img src="images/lupa.png" alt="lupa"></button>
+            </search>
+            <div class="menu-drch">
                 <ul>
                     <li class="tablet-visible"><a href="encuentranos.html">Encuentranos</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
@@ -32,12 +34,45 @@
             <button class="menu-hamburguesa">
                 ☰
             </button>
-        </nav>        
-    </header> 
+        </nav>
+    </header>
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== HERO (implementacion nagely) ========== -->
+        <section class="hero">
+            <picture class="hero__imagen">
+                <source media="(min-width: 1025px)" srcset="images/hero-grande.jpg">
+                <img src="images/hero-pequena.jpg" alt="Café con leche con huellas de gato dibujadas en la espuma">
+            </picture>
+
+            <div class="hero__texto">
+                <h1>El rincón donde el café ronronea</h1>
+                <p>Un refugio cálido creado para pausar el día, disfrutar del mejor aroma y dejarte contagiar por la paz
+                    de nuestros amigos de cuatro patas.</p>
+            </div>
+        </section>
+
+        <!-- ========== TARJETAS (implementacion nagely) ========== -->
+        <section class="tarjetas">
+            <article class="tarjeta tarjeta--1">
+                <span class="tarjeta__numero">01</span>
+                <h2 class="tarjeta__titulo">Desayuno Artesanal</h2>
+                <p class="tarjeta__texto">Comienza tu mañana con energía disfrutando de nuestras tostadas especiales de
+                    la casa, preparadas con ingredientes frescos y naturales.</p>
+            </article>
+
+            <article class="tarjeta tarjeta--2">
+                <span class="tarjeta__numero">02</span>
+                <h2 class="tarjeta__titulo">Ensalada / Bowl saludable</h2>
+                <p class="tarjeta__texto">Una opción ligera, colorida y saludable para recargar fuerzas con el mejor
+                    sabor y los ingredientes más frescos.</p>
+            </article>
+
+            <article class="tarjeta tarjeta--3">
+                <span class="tarjeta__numero">03</span>
+                <h2 class="tarjeta__titulo">Gatos de la cafetería</h2>
+                <p class="tarjeta__texto">Relájate y comparte momentos únicos junto a nuestros adorables compañeros
+                    felinos mientras disfrutas de tu bebida favorita.</p>
+            </article>
         </section>
     </main>
     <footer>
@@ -58,4 +93,5 @@
         </div>
     </footer>
 </body>
+
 </html>
