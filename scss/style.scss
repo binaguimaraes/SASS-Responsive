@@ -1,0 +1,480 @@
+$cor-fundo: #D8B99A;
+$cor-marrom: #493323;
+$cor-hover: #A66A45;
+$cor-branco: #ffffff;
+$fonte-principal: 'Gaegu', sans-serif;
+$espaciado-base: 5px;
+$breakpoint-tablet: 1024px;
+$breakpoint-movil: 600px;
+$menus: menu-izq, menu-drch;
+
+
+@function espacio($multiplicador) {
+    @return $espaciado-base * $multiplicador;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    color: $cor-branco;
+    text-decoration: none;
+}
+
+body {
+    background-color: $cor-fundo;
+    font-family: $fonte-principal;
+    font-weight: 400;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    width: 100%;
+    height: 85px;
+    justify-content: space-between;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: espacio(3);
+    padding: espacio(5);
+    height: 100%;
+
+    a {
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: $cor-hover;
+        }
+    }
+
+    ul {
+        li {
+            background-color: $cor-marrom;
+            border-radius: 25px;
+            padding: 10px 15px;
+        }
+    }
+}
+
+.menu-izq {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+.menu-drch {
+    grid-column: 3;
+    justify-self: end;
+
+    ul {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        list-style: none;
+    }
+}
+
+.logo {
+    img {
+        width: 50px;
+    }
+}
+
+search {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 auto;
+
+    input {
+        width: 180px;
+        border-radius: 25px;
+    }
+}
+
+#search-btt {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    img {
+        width: 20px;
+    }
+
+    &:hover {
+        img {
+            opacity: 0.6;
+        }
+    }
+}
+
+.menu-hamburguesa {
+    display: none;
+}
+
+@media screen and (max-width: $breakpoint-tablet) {
+
+    nav {
+        display: grid;
+        grid-template-columns: auto auto 180px auto auto;
+        align-items: center;
+        gap: 10px;
+        column-gap: 50px;
+    }
+
+    .logo {
+        grid-column: 1;
+    }
+
+    .menu-izq {
+        display: contents;
+        grid-column: 1;
+
+        ul {
+            grid-column: 2;
+            margin-left: -30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+    }
+
+    search {
+        grid-column: 3;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .menu-drch {
+        display: contents;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+
+        ul {
+            grid-column: 4;
+            margin-right: -30px;
+        }
+    }
+
+    .menu-hamburguesa {
+        grid-column: 5;
+        display: block;
+        background: transparent;
+        border: none;
+        color: $cor-marrom;
+        font-size: 25px;
+        cursor: pointer;
+    }
+}
+
+@media screen and (max-width: $breakpoint-movil) {
+
+    nav {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .logo {
+        grid-column: 1;
+    }
+
+    search {
+        grid-column: 2;
+        width: 100%;
+        min-width: 0;
+        justify-self: center;
+        align-self: center;
+
+        input {
+            text-align: center;
+        }
+    }
+
+    .menu-hamburguesa {
+        grid-column: 3;
+    }
+
+    #search-btt {
+        flex-shrink: 0;
+    }
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    padding: 30px 0;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        width: 80%;
+        border-top: 1px solid $cor-marrom;
+    }
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: espacio(5);
+}
+
+@each $menu in $menus {
+    @media screen and (max-width: $breakpoint-tablet) {
+        .#{$menu} {
+            ul {
+                li:not(.tablet-visible) {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@each $menu in $menus {
+    @media screen and (max-width: $breakpoint-movil) {
+        .#{$menu} {
+            ul {
+                display: none;
+            }
+        }
+    }
+}
+
+// =====================================================
+// MAIN: HERO Y TARJETAS (Nagely)
+// =====================================================
+
+// ---------- Variables del contenido ----------
+$cor-crema: #F3E3D3;
+$radio-grande: 25px;
+$alto-tarjeta: 14rem;
+$tarjetas: (
+    1: 'desayuno',
+    2: 'bowl',
+    3: 'gatos'
+);
+
+// ---------- Contenedor principal ----------
+main {
+    width: 90%;
+    max-width: 75rem;
+    margin: espacio(4) auto;
+    display: flex;
+    flex-direction: column;
+    gap: espacio(6);
+       // Patrick Hand: letra a mano parecida a Gaegu, pero con tildes bien dibujadas
+    font-family: 'Patrick Hand', 'Gaegu', sans-serif;
+}
+// ---------- HERO ----------
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    // OPERADOR: el hero mide 10rem más que una tarjeta
+    min-height: $alto-tarjeta + 10rem;
+    background-color: $cor-crema;
+    border-radius: $radio-grande;
+    overflow: hidden;
+
+    &__imagen {
+        position: relative;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            // Difumina el borde derecho de la foto, como en el prototipo
+            -webkit-mask-image: linear-gradient(to right, black 70%, transparent);
+            mask-image: linear-gradient(to right, black 70%, transparent);
+        }
+    }
+
+    &__texto {
+        align-self: center;
+        padding: espacio(6);
+        color: $cor-marrom;
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: espacio(4);
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.4;
+        }
+    }
+}
+
+// ---------- TARJETAS ----------
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: espacio(4);
+}
+
+.tarjeta {
+    position: relative;
+    min-height: $alto-tarjeta;
+    padding: espacio(4);
+    border-radius: $radio-grande;
+    overflow: hidden;
+    color: $cor-branco;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: espacio(1);
+    transition: transform 0.3s ease;
+
+    // Capa oscura encima de la foto para que se lea el texto
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    // Todo el contenido queda por encima de la capa oscura
+    > * {
+        position: relative;
+    }
+
+    &:hover {
+        transform: scale(1.02);
+    }
+
+    &__numero {
+        align-self: flex-start;
+        margin-bottom: auto;
+        padding: 0.1rem 0.7rem;
+        border: 1px solid $cor-branco;
+        border-radius: $radio-grande;
+        font-size: 0.9rem;
+    }
+
+    &__titulo {
+        font-size: 1.8rem;
+        font-weight: 400;
+    }
+
+    &__texto {
+        font-size: 1.1rem;
+        line-height: 1.3;
+    }
+}
+
+// BUCLE: pone la foto de fondo a cada tarjeta
+@each $numero, $imagen in $tarjetas {
+    .tarjeta--#{$numero} {
+        background-image: url('images/#{$imagen}.jpg');
+    }
+}
+
+// ---------- TABLET (hasta 1024px) ----------
+@media screen and (max-width: $breakpoint-tablet) {
+
+    .hero {
+        min-height: $alto-tarjeta + 6rem;
+
+        &__texto h1 {
+            font-size: 2.2rem;
+        }
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    // La tercera tarjeta ocupa las dos columnas
+    .tarjeta--3 {
+        grid-column: span 2;
+    }
+}
+
+// ---------- MÓVIL (hasta 600px) ----------
+@media screen and (max-width: $breakpoint-movil) {
+
+    main {
+        width: 95%;
+        gap: espacio(4);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+
+        &__imagen {
+            height: 12rem;
+
+            img {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+        }
+
+        &__texto {
+            padding: espacio(4);
+            text-align: center;
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            p {
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta--3 {
+        grid-column: auto;
+    }
+
+    // OPERADOR: en móvil las tarjetas miden el 60% de su altura normal
+    .tarjeta {
+        min-height: $alto-tarjeta * 0.6;
+
+        &__texto {
+            display: none;
+        }
+    }
+}
