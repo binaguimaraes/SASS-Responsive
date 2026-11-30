@@ -294,34 +294,49 @@ main {
        // Patrick Hand: letra a mano parecida a Gaegu, pero con tildes bien dibujadas
     font-family: 'Patrick Hand', 'Gaegu', sans-serif;
 }
+
 // ---------- HERO ----------
 .hero {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    // 1 parte para la foto limpia, 2 partes para la capa con el texto
+    grid-template-columns: 1fr 2fr;
     // OPERADOR: el hero mide 10rem más que una tarjeta
     min-height: $alto-tarjeta + 10rem;
     background-color: $cor-crema;
     border-radius: $radio-grande;
     overflow: hidden;
 
+    // La foto va DEBAJO, ocupando el 60% izquierdo del bloque
     &__imagen {
-        position: relative;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 60%;
 
         img {
-            position: absolute;
-            inset: 0;
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
-            // Difumina el borde derecho de la foto, como en el prototipo
-            -webkit-mask-image: linear-gradient(to right, black 70%, transparent);
-            mask-image: linear-gradient(to right, black 70%, transparent);
+            object-position: center 60%;
+            // Suaviza el borde derecho de la foto
+            -webkit-mask-image: linear-gradient(to right, black 75%, transparent);
+            mask-image: linear-gradient(to right, black 75%, transparent);
         }
     }
 
+    // El texto va ENCIMA, con una capa crema semitransparente
     &__texto {
-        align-self: center;
-        padding: espacio(6);
+        grid-column: 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: espacio(6) espacio(8);
+        // FUNCIÓN de SASS rgba(): el crema al 70% deja ver la foto por detrás
+        background-color: rgba($cor-crema, 0.7);
         color: $cor-marrom;
 
         h1 {
@@ -330,6 +345,7 @@ main {
             text-transform: uppercase;
             line-height: 1.1;
             margin-bottom: espacio(4);
+            text-align: center;
         }
 
         p {
@@ -338,7 +354,6 @@ main {
         }
     }
 }
-
 // ---------- TARJETAS ----------
 .tarjetas {
     display: grid;
@@ -439,6 +454,8 @@ main {
         min-height: auto;
 
         &__imagen {
+            position: relative;
+            width: 100%;
             height: 12rem;
 
             img {
@@ -448,8 +465,10 @@ main {
         }
 
         &__texto {
+            grid-column: auto;
             padding: espacio(4);
             text-align: center;
+            background-color: $cor-crema;
 
             h1 {
                 font-size: 1.8rem;
