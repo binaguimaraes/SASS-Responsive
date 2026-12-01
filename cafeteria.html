@@ -1,28 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap"
+        rel="stylesheet">
     <title>Cafeteria</title>
 </head>
+
 <body>
     <header>
         <nav>
-            <div class = "menu-izq">
-                <div class = "logo"> <img src="images/logo.png" alt="logo gato"></div>
+            <div class="menu-izq">
+                <div class="logo"> <img src="images/logo.png" alt="logo gato"></div>
                 <ul>
                     <li class="tablet-visible"><a href="index.html">Hogar</a></li>
                     <li class="tablet-visible"><a href="productos.html">Productos</a></li>
                     <li><a href="vegano.html">Vegano</a></li>
-                <li><a href="cafeteria.html">Cafeteria</a></li>
+                    <li><a href="cafeteria.html">Cafeteria</a></li>
                 </ul>
             </div>
-            <search><input type="search"><button id="search-btt"><img src="images/lupa.png" alt="lupa"></button></search>
-            <div class = "menu-drch">
+            <search><input type="search"><button id="search-btt"><img src="images/lupa.png" alt="lupa"></button>
+            </search>
+            <div class="menu-drch">
                 <ul>
                     <li class="tablet-visible"><a href="encuentranos.html">Encuentranos</a></li>
                     <li><a href="contacto.html">Contacto</a></li>
@@ -32,12 +37,126 @@
             <button class="menu-hamburguesa">
                 ☰
             </button>
-        </nav>        
-    </header> 
+        </nav>
+    </header>
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== CABECERA DE LA PÁGINA ========== -->
+        <section class="pagina-cabecera">
+            <h1>Nuestra carta</h1>
+            <p>Gracias por pasar a vernos. Aquí tienes nuestra carta; si tienes alguna duda, pregúntanos con toda
+                confianza.</p>
+        </section>
+
+        <!-- ========== CAFÉS ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">☕ Cafés</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-capuchino.jpg"
+                        alt="Cappuccino con un gato dibujado en la espuma">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Cappuccino gatuno</h3>
+                        <p class="producto__desc">Nuestro espresso bajo una capa espesa de espuma de leche. Elige el
+                            dibujo que más te guste: gatito, huellitas o corazón.</p>
+                        <span class="producto__precio">3,20 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-matcha.jpg"
+                        alt="Matcha latte con un gato dibujado en la espuma">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Matcha latte</h3>
+                        <p class="producto__desc">Matcha japonés con leche al vapor, suave y ligeramente dulce.
+                            Disponible con leche de avena o almendra, y con dibujo en la espuma.</p>
+                        <span class="producto__precio">3,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img producto__img--arriba" src="images/cafe-mocha.jpg"
+                        alt="Mocha con gatitos de espuma">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Mocha ronroneo</h3>
+                        <p class="producto__desc">Espresso, chocolate y leche al vapor, terminado con gatitos de espuma.
+                            Pregunta por los modelos del día.</p>
+                        <span class="producto__precio">3,90 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== DESAYUNOS ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🥐 Desayunos</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-croissant.jpg" alt="Croissant de mantequilla">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Croissant de mantequilla</h3>
+                        <p class="producto__desc">Hojaldre de mantequilla horneado cada mañana, crujiente por fuera y
+                            tierno por dentro.</p>
+                        <span class="producto__precio">2,10 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-tostada.jpg" alt="Tostada de aguacate">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Tostada de aguacate</h3>
+                        <p class="producto__desc">Pan de masa madre tostado con aguacate, unas gotas de limón y
+                            semillas. Añade huevo por 1 €.</p>
+                        <span class="producto__precio">6,50 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img producto__img--arriba" src="images/cafe-tortitas.jpg"
+                        alt="Tortitas con forma de gato">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Tortitas de gatito</h3>
+                        <p class="producto__desc">Tortitas de vainilla con nata y fruta de temporada. Tenemos varias
+                            caritas: dinos cuál prefieres.</p>
+                        <span class="producto__precio">5,90 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== DULCES ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🍰 Dulces</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-tiramisu.jpg" alt="Tiramisú decorado como un gato">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Tiramisú gatuno</h3>
+                        <p class="producto__desc">Bizcocho bañado en espresso con crema de mascarpone y cacao, decorado
+                            a nuestra manera. Pregunta por otros diseños.</p>
+                        <span class="producto__precio">4,80 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-galletas.jpg" alt="Galletas con forma de gato">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Galletas de huellita</h3>
+                        <p class="producto__desc">Galletas de mantequilla y vainilla en forma de patita, carita o gato
+                            entero. También para llevar.</p>
+                        <span class="producto__precio">2,80 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <img class="producto__img" src="images/cafe-brownie.jpg" alt="Brownie de chocolate">
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Brownie de chocolate</h3>
+                        <p class="producto__desc">Brownie de chocolate negro con nueces. Si quieres, te lo servimos
+                            templado.</p>
+                        <span class="producto__precio">3,50 €</span>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
     <footer>
@@ -58,4 +177,5 @@
         </div>
     </footer>
 </body>
+
 </html>

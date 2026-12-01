@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
   margin: 0;
   padding: 0;
@@ -399,5 +400,106 @@ main {
   }
   .tarjeta__texto {
     display: none;
+  }
+}
+.pagina-cabecera {
+  text-align: center;
+  color: #493323;
+}
+.pagina-cabecera h1 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+.pagina-cabecera h1::before {
+  content: "🐾 ";
+}
+.pagina-cabecera p {
+  max-width: 40rem;
+  margin: 10px auto 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.catalogo__titulo {
+  margin-bottom: 20px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #493323;
+}
+.catalogo__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  background-color: #F3E3D3;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(73, 51, 35, 0.15);
+  transition: transform 0.3s ease;
+}
+.producto:hover {
+  transform: translateY(-5px);
+}
+.producto__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+}
+.producto__img--arriba {
+  -o-object-position: center top;
+     object-position: center top;
+}
+.producto__info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  color: #493323;
+}
+.producto__nombre {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.producto__desc {
+  flex-grow: 1;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.producto__precio {
+  align-self: flex-end;
+  padding: 5px 15px;
+  border-radius: 25px;
+  background-color: #493323;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1rem;
+}
+
+@media screen and (max-width: 1024px) {
+  .pagina-cabecera h1 {
+    font-size: 2.2rem;
+  }
+  .catalogo__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media screen and (max-width: 600px) {
+  .pagina-cabecera h1 {
+    font-size: 1.8rem;
+  }
+  .catalogo__grid {
+    grid-template-columns: 1fr;
   }
 }/*# sourceMappingURL=style.css.map */
