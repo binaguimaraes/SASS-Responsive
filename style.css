@@ -1273,4 +1273,13 @@ search input {
 }
 .resaltado {
   animation: latido 1s ease 3;
+}
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .catalogo__grid .producto:last-child:nth-child(odd),
+  .info .info__tarjeta:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 12.5px);
+  }
 }/*# sourceMappingURL=style.css.map */

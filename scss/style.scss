@@ -1574,3 +1574,18 @@ search {
 .resaltado {
     animation: latido 1s ease 3;
 }
+// =====================================================
+// TABLET: LA FICHA QUE SE QUEDA SOLA VA CENTRADA (Nagely)
+// =====================================================
+
+@media screen and (min-width: $inicio-tablet) and (max-width: $breakpoint-tablet) {
+
+    // Si la última ficha cae sola en su fila (posición impar), se centra
+    .catalogo__grid .producto:last-child:nth-child(odd),
+    .info .info__tarjeta:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        // OPERADOR: mismo ancho que una columna (la mitad menos medio hueco)
+        width: calc(50% - #{espacio(5) / 2});
+    }
+}
