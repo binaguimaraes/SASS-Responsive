@@ -6,8 +6,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
-    <title>Productos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">    <title>Productos</title>
 </head>
 <body>
     <header>
@@ -34,10 +33,146 @@
             </button>
         </nav>        
     </header> 
-    <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+            <main>
+        <!-- ========== CABECERA DE LA PÁGINA (Nagely) ========== -->
+        <section class="pagina-cabecera">
+            <h1>Nuestra tienda</h1>
+            <p>Pequeños detalles gatunos para llevarte a casa o regalar. Muchos de ellos se pueden personalizar: pregúntanos sin compromiso.</p>
+        </section>
+
+        <!-- ========== PARA TU CAFÉ ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">☕ Para tu café</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-taza-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-taza-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-taza.jpg" alt="Taza con forma de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Taza gatuna</h3>
+                        <p class="producto__desc">Taza de cerámica para tu café o té de cada mañana. Disponible en varios diseños y apta para lavavajillas.</p>
+                        <span class="producto__precio">12,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-termo-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-termo-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-termo.jpg" alt="Termos con dibujos de gatos">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Termo con pajita</h3>
+                        <p class="producto__desc">Mantiene tu bebida fría o caliente durante horas. Elige tu diseño gatuno favorito.</p>
+                        <span class="producto__precio">18,50 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-posavasos-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-posavasos-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-posavasos.jpg" alt="Posavasos con gatos">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Posavasos de gatitos</h3>
+                        <p class="producto__desc">Set de posavasos para proteger tu mesa con mucho estilo. Pregunta por los modelos disponibles.</p>
+                        <span class="producto__precio">8,90 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== PELUCHES Y ACCESORIOS ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🧸 Peluches y accesorios</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-peluche-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-peluche-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-peluche.jpg" alt="Peluche de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Peluche gatito</h3>
+                        <p class="producto__desc">Suave y abrazable, inspirado en los gatos de nuestra cafetería. Tenemos varios modelos.</p>
+                        <span class="producto__precio">16,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-llavero-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-llavero-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-llavero.jpg" alt="Llavero con una figurita de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Llavero de tu gato</h3>
+                        <p class="producto__desc">Figurita pintada a mano a partir de una foto de tu gato, con cuentas de colores a elegir. Cuéntanos cómo es y lo hacemos para ti.</p>
+                        <span class="producto__precio">14,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-diadema-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-diadema-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-diadema.jpg" alt="Diadema con orejas de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Diadema de orejitas</h3>
+                        <p class="producto__desc">Para tus fotos en la cafetería o tus días más gatunos. Disponible en varios colores.</p>
+                        <span class="producto__precio">7,50 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== PAPELERÍA ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">📒 Papelería</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-libreta-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-libreta-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-libreta.jpg" alt="Libreta con dibujos de gatos">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Libreta gatuna</h3>
+                        <p class="producto__desc">Para tus apuntes, ideas o listas de la compra. Podemos grabar tu nombre en la portada.</p>
+                        <span class="producto__precio">9,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-pegatinas-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-pegatinas-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-pegatinas.jpg" alt="Pegatinas de gatos">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Pegatinas de gatos</h3>
+                        <p class="producto__desc">Láminas de pegatinas para decorar tu portátil, tu agenda o tu termo. Cada mes, un diseño nuevo.</p>
+                        <span class="producto__precio">3,50 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/prod-bolsa-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/prod-bolsa-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/prod-bolsa.jpg" alt="Bolsa con forma o dibujo de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Bolsa gatuna</h3>
+                        <p class="producto__desc">Bolsas y mochilas con diseños de gato, perfectas para el día a día. Pídela con el dibujo de tu gato.</p>
+                        <span class="producto__precio">11,90 €</span>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
     <footer>

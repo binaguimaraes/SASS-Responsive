@@ -1,3 +1,11 @@
+// Módulo de listas de SASS, para usar list.nth() en el abanico (Nagely)
+@use "sass:list";
+
+// =====================================================
+// VARIABLES, FUNCIÓN, CABECERA, MENÚ Y FOOTER (Sabrina)
+// =====================================================
+
+// ---------- Variables generales (Sabrina) ----------
 $cor-fundo: #D8B99A;
 $cor-marrom: #493323;
 $cor-hover: #A66A45;
@@ -9,10 +17,12 @@ $breakpoint-movil: 600px;
 $menus: menu-izq, menu-drch;
 
 
+// ---------- Función de espaciado (Sabrina) ----------
 @function espacio($multiplicador) {
     @return $espaciado-base * $multiplicador;
 }
 
+// ---------- Estilos base (Sabrina) ----------
 * {
     margin: 0;
     padding: 0;
@@ -33,6 +43,7 @@ body {
     flex-direction: column;
 }
 
+// ---------- Cabecera y menú (Sabrina) ----------
 header {
     width: 100%;
     height: 85px;
@@ -131,6 +142,7 @@ search {
     display: none;
 }
 
+// ---------- Menú en TABLET (Sabrina) ----------
 @media screen and (max-width: $breakpoint-tablet) {
 
     nav {
@@ -188,6 +200,7 @@ search {
     }
 }
 
+// ---------- Menú en MÓVIL (Sabrina) ----------
 @media screen and (max-width: $breakpoint-movil) {
 
     nav {
@@ -220,6 +233,7 @@ search {
     }
 }
 
+// ---------- Footer (Sabrina) ----------
 footer {
     position: relative;
     width: 100%;
@@ -247,6 +261,7 @@ footer {
     gap: espacio(5);
 }
 
+// ---------- BUCLES: ocultar botones del menú en tablet y móvil (Sabrina) ----------
 @each $menu in $menus {
     @media screen and (max-width: $breakpoint-tablet) {
         .#{$menu} {
@@ -291,7 +306,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: espacio(6);
-       // Patrick Hand: letra a mano parecida a Gaegu, pero con tildes bien dibujadas
+    // Patrick Hand: letra a mano parecida a Gaegu, pero con tildes bien dibujadas (Nagely)
     font-family: 'Patrick Hand', 'Gaegu', sans-serif;
 }
 
@@ -354,6 +369,7 @@ main {
         }
     }
 }
+
 // ---------- TARJETAS ----------
 .tarjetas {
     display: grid;
@@ -562,7 +578,7 @@ $sombra: 0 4px 12px rgba($cor-marrom, 0.15);
         transform: translateY(-5px);
     }
 
-       &__img {
+    &__img {
         display: block;
         width: 100%;
         // La foto siempre es cuadrada y centrada
@@ -628,5 +644,58 @@ $sombra: 0 4px 12px rgba($cor-marrom, 0.15);
 
     .catalogo__grid {
         grid-template-columns: 1fr;
+    }
+}
+
+// =====================================================
+// ABANICO DE FOTOS AL PASAR EL RATÓN (Nagely)
+// =====================================================
+
+$abanico: (
+    2: (-14deg, -48%),
+    3: (14deg, 48%)
+);
+
+// Zona cuadrada donde están las 3 fotos
+.producto__fotos {
+    position: relative;
+    aspect-ratio: 1 / 1;
+
+    // Las fotos dentro del abanico: apiladas y con marco blanco
+    .producto__img {
+        position: absolute;
+        top: 10%;
+        left: 22%;
+        width: 56%;
+        height: 80%;
+        aspect-ratio: auto;
+        border: 4px solid $cor-branco;
+        border-radius: $radio-grande;
+        box-shadow: $sombra;
+        transform-origin: 50% 100%;
+        transition: transform 0.45s ease;
+    }
+}
+
+// BUCLE: abre la carta 2 hacia la izquierda y la 3 hacia la derecha
+@each $numero, $valores in $abanico {
+    .producto:hover .producto__img--#{$numero} {
+        transform: rotate(list.nth($valores, 1)) translateX(list.nth($valores, 2));
+    }
+}
+
+// La foto principal sube un poquito
+.producto:hover .producto__img--principal {
+    transform: translateY(-4%);
+}
+
+// La ficha deja que las cartas sobresalgan por los lados (Nagely)
+.producto {
+    position: relative;
+    overflow: visible;
+
+    // La ficha con el ratón encima se pone por delante de las demás
+    &:hover {
+        z-index: 2;
     }
 }
