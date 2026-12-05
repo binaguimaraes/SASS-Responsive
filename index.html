@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+        <script src="js/buscador.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&display=swap"
         rel="stylesheet">
+    <title>Gato café</title>
+</head>
 
-<body>
+<body class="fondo-gatos">
     <header>
         <nav>
             <div class="menu-izq">
@@ -31,9 +34,18 @@
                     <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
                 </ul>
             </div>
-            <button class="menu-hamburguesa">
-                ☰
-            </button>
+            <!-- Botón ☰ que abre el menú en tablet y móvil, solo con CSS (Sabrina) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-hamburguesa">☰</label>
+            <ul class="menu-desplegable">
+                <li><a href="index.html">Hogar</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="vegano.html">Vegano</a></li>
+                <li><a href="cafeteria.html">Cafetería</a></li>
+                <li><a href="encuentranos.html">Encuéntranos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+            </ul>
         </nav>
     </header>
     <main>

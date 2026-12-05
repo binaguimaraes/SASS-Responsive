@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+        <script src="js/buscador.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Contacto</title>
 </head>
-<body>
+<body class="fondo-gatos">
     <header>
         <nav>
             <div class = "menu-izq">
@@ -29,15 +30,102 @@
                     <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
                 </ul>
             </div>
-            <button class="menu-hamburguesa">
-                ☰
-            </button>
+            <!-- Botón ☰ que abre el menú en tablet y móvil, solo con CSS (Sabrina) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-hamburguesa">☰</label>
+            <ul class="menu-desplegable">
+                <li><a href="index.html">Hogar</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="vegano.html">Vegano</a></li>
+                <li><a href="cafeteria.html">Cafetería</a></li>
+                <li><a href="encuentranos.html">Encuéntranos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+            </ul>
         </nav>        
     </header> 
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== CABECERA DE LA PÁGINA (Nagely) ========== -->
+        <section class="pagina-cabecera">
+            <h1>Contacto</h1>
+            <p>¿Quieres reservar mesa, encargar algo personalizado o simplemente saludarnos? Escríbenos y te contestamos en menos de un día.</p>
+        </section>
+
+        <!-- ========== FORMULARIO Y DATOS (Nagely) ========== -->
+        <section class="contacto">
+            <!-- Formulario dentro del bocadillo, con el gato blanco -->
+            <article class="info__tarjeta info__tarjeta--blanco">
+                <div class="info__bocadillo">
+                    <div class="info__cabeza">
+                        <span class="info__icono"><img src="images/icono-escribenos.png" alt=""></span>
+                        <h2 class="info__titulo">Escríbenos</h2>
+                    </div>
+
+                    <form class="formulario" action="#">
+                        <div class="formulario__campo">
+                            <label for="nombre">Nombre</label>
+                            <input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" required>
+                        </div>
+
+                        <div class="formulario__campo">
+                            <label for="correo">Correo</label>
+                            <input id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required>
+                        </div>
+
+                        <div class="formulario__campo">
+                            <label for="motivo">Motivo</label>
+                            <select id="motivo" name="motivo">
+                                <option>Reservar mesa</option>
+                                <option>Pedido personalizado</option>
+                                <option>Adopción</option>
+                                <option>Otra cosa</option>
+                            </select>
+                        </div>
+
+                        <div class="formulario__campo">
+                            <label for="fecha">Fecha (si reservas)</label>
+                            <input id="fecha" name="fecha" type="date">
+                        </div>
+
+                        <div class="formulario__campo formulario__campo--ancho">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos lo que necesites…"></textarea>
+                        </div>
+
+                        <label class="formulario__check">
+                            <input type="checkbox" name="privacidad" required>
+                            Acepto la política de privacidad
+                        </label>
+
+                        <button class="formulario__boton" type="submit">Enviar mensaje</button>
+                    </form>
+                </div>
+                <img class="info__gato" src="images/gato-blanco.svg" alt="Gato blanco saludando">
+            </article>
+
+            <!-- Columna de datos -->
+            <aside class="contacto__lado">
+                <p class="dato dato--calico">
+                    <span class="dato__icono"><img src="images/icono-telefono.png" alt=""></span>
+                    <span><strong>Teléfono</strong>912 345 678</span>
+                </p>
+                <p class="dato dato--negro">
+                    <span class="dato__icono"><img src="images/icono-correo.png" alt=""></span>
+                    <span><strong>Correo</strong>hola@gatocafe.es</span>
+                </p>
+                <p class="dato dato--blanco">
+                    <span class="dato__icono"><img src="images/icono-instagram.png" alt=""></span>
+                    <span><strong>Instagram</strong>@gatocafe.madrid</span>
+                </p>
+
+                <article class="info__tarjeta info__tarjeta--negro">
+                    <div class="info__bocadillo">
+                        <h2 class="info__titulo">¿Buscas compañero?</h2>
+                        <p>Algunos de nuestros gatos buscan hogar. Pregúntanos por la adopción y te contamos cómo funciona.</p>
+                    </div>
+                    <img class="info__gato info__gato--pequeno" src="images/gato-negro.svg" alt="Gato negro saludando">
+                </article>
+            </aside>
         </section>
     </main>
     <footer>

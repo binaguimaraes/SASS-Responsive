@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+        <script src="js/buscador.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Encuentranos</title>
 </head>
-<body>
+<body class="fondo-gatos">
     <header>
         <nav>
             <div class = "menu-izq">
@@ -29,16 +30,92 @@
                     <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
                 </ul>
             </div>
-            <button class="menu-hamburguesa">
-                ☰
-            </button>
+            <!-- Botón ☰ que abre el menú en tablet y móvil, solo con CSS (Sabrina) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-hamburguesa">☰</label>
+            <ul class="menu-desplegable">
+                <li><a href="index.html">Hogar</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="vegano.html">Vegano</a></li>
+                <li><a href="cafeteria.html">Cafetería</a></li>
+                <li><a href="encuentranos.html">Encuéntranos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+            </ul>
         </nav>        
     </header> 
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== CABECERA DE LA PÁGINA (Nagely) ========== -->
+        <section class="pagina-cabecera">
+            <h1>Encuéntranos</h1>
+            <p>Estamos en pleno barrio de Malasaña. Te esperamos con el café recién hecho y algún gato dormido en el sofá.</p>
         </section>
+
+        <!-- Rastro de huellitas (decoración) -->
+        <div class="huellitas" aria-hidden="true">
+            <img src="images/huella-calico.png" alt="">
+            <img src="images/huella-marron.png" alt="">
+            <img src="images/huella-naranja.png" alt="">
+            <img src="images/huella-blanca.png" alt="">
+            <img src="images/huella-calico.png" alt="">
+        </div>
+
+        <!-- ========== FICHAS: BOCADILLO + GATITO (Nagely) ========== -->
+        <section class="info">
+            <article class="info__tarjeta info__tarjeta--calico">
+                <div class="info__bocadillo">
+                    <div class="info__cabeza">
+                        <span class="info__icono"><img src="images/icono-ubicacion.png" alt=""></span>
+                        <h2 class="info__titulo">Dónde estamos</h2>
+                    </div>
+                    <p class="info__destacado">Calle de las Huellitas, 9<br>28004 Madrid</p>
+                    <ul class="info__lista">
+                        <li><span>🚇</span><span>Metro Tribunal (L1 y L10), a 3 minutos andando</span></li>
+                        <li><span>🚲</span><span>Aparcabicis justo en la puerta</span></li>
+                    </ul>
+                    <a class="info__boton" href="contacto.html">Reserva tu mesa</a>
+                </div>
+                <img class="info__gato" src="images/gato-calico.svg" alt="Gatita calicó saludando">
+            </article>
+
+            <article class="info__tarjeta info__tarjeta--negro">
+                <div class="info__bocadillo">
+                    <div class="info__cabeza">
+                        <span class="info__icono"><img src="images/icono-horario.png" alt=""></span>
+                        <h2 class="info__titulo">Horario</h2>
+                    </div>
+                    <ul class="horario">
+                        <li><span class="horario__dia">Lunes a viernes</span><span class="horario__hora">9:00 – 20:00</span></li>
+                        <li><span class="horario__dia">Sábados y domingos</span><span class="horario__hora">10:00 – 21:00</span></li>
+                    </ul>
+                    <p class="info__nota">🩺 Los martes por la mañana cerramos: es el día de veterinario de los gatos.</p>
+                </div>
+                <img class="info__gato" src="images/gato-negro.svg" alt="Gato negro saludando">
+            </article>
+
+            <article class="info__tarjeta info__tarjeta--blanco">
+                <div class="info__bocadillo">
+                    <div class="info__cabeza">
+                        <span class="info__icono"><img src="images/icono-normas.png" alt=""></span>
+                        <h2 class="info__titulo">Antes de venir</h2>
+                    </div>
+                    <ul class="info__lista">
+                        <li><span>😴</span><span>Si un gato duerme, déjalo descansar</span></li>
+                        <li><span>🧼</span><span>Lávate las manos al entrar</span></li>
+                        <li><span>🍪</span><span>Ellos tienen su comida: no les des de la tuya</span></li>
+                        <li><span>🧒</span><span>Niños siempre con un adulto</span></li>
+                    </ul>
+                </div>
+                <img class="info__gato" src="images/gato-blanco.svg" alt="Gato blanco saludando">
+            </article>
+        </section>
+
+        <!-- ========== CARTEL (Nagely) ========== -->
+        <p class="cartel">
+            <img class="cartel__gato" src="images/gato-cartel.png" alt="">
+            <span>Siete gatos viven con nosotros y están deseando conocerte.</span>
+            <a href="sobreNosotros.html">Conócelos →</a>
+        </p>
     </main>
     <footer>
         <div class="footer-info">

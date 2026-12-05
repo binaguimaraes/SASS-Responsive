@@ -533,9 +533,25 @@ $sombra: 0 4px 12px rgba($cor-marrom, 0.15);
         font-size: 2.8rem;
         font-weight: 600;
 
-        // Huellita delante del título
+        // Patitas calicó a los dos lados del título, en honor a Tory (Nagely)
+        &::before,
+        &::after {
+            content: "";
+            display: inline-block;
+            width: 0.9em;
+            height: 0.9em;
+            vertical-align: -0.05em;
+            background: url('images/huella-calico.png') center / contain no-repeat;
+        }
+
         &::before {
-            content: "🐾 ";
+            margin-right: 0.3em;
+        }
+
+        // La de la derecha va en espejo
+        &::after {
+            margin-left: 0.3em;
+            transform: scaleX(-1);
         }
     }
 
@@ -698,4 +714,863 @@ $abanico: (
     &:hover {
         z-index: 2;
     }
+}
+
+// =====================================================
+// MENÚ ☰ DESPLEGABLE EN TABLET Y MÓVIL (Sabrina)
+// =====================================================
+
+// La cabecera sirve de referencia para colocar el desplegable
+header {
+    position: relative;
+}
+
+// En PC no se ven ni la casilla ni el desplegable
+.menu-toggle,
+.menu-desplegable {
+    display: none;
+}
+
+@media screen and (max-width: $breakpoint-tablet) {
+
+    // Columnas flexibles para que el menú no se salga de la pantalla
+    nav {
+        grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+        column-gap: espacio(4);
+    }
+
+    .menu-izq ul {
+        margin-left: 0;
+        gap: espacio(3);
+    }
+
+    .menu-drch ul {
+        margin-right: 0;
+    }
+
+    search input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    // El ☰ como botón redondo, igual que los del menú
+    .menu-hamburguesa {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: espacio(9);
+        height: espacio(9);
+        background-color: $cor-marrom;
+        color: $cor-branco;
+        border-radius: 50%;
+        font-size: 22px;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+            background-color: $cor-hover;
+        }
+    }
+
+    // Al pulsar ☰: el botón gira y aparece el desplegable
+    .menu-toggle:checked ~ .menu-hamburguesa {
+        background-color: $cor-hover;
+        transform: rotate(90deg);
+    }
+
+    .menu-toggle:checked ~ .menu-desplegable {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: espacio(2);
+        position: absolute;
+        top: 100%;
+        right: espacio(5);
+        z-index: 10;
+        list-style: none;
+        padding: espacio(3);
+        background-color: $cor-crema;
+        border-radius: $radio-grande;
+        box-shadow: $sombra;
+    }
+}
+
+// En tablet el desplegable solo enseña lo que no cabe arriba:
+// oculta Hogar (1), Productos (2) y Encuéntranos (5) (Sabrina)
+$ya-visibles: 1, 2, 5;
+
+// OPERADOR: la tablet empieza en 601px, así en móvil siguen saliendo las 7
+$inicio-tablet: $breakpoint-movil + 1;
+
+@media screen and (min-width: $inicio-tablet) and (max-width: $breakpoint-tablet) {
+    // BUCLE: oculta en el desplegable las opciones que ya se ven arriba
+    @each $posicion in $ya-visibles {
+        .menu-desplegable li:nth-child(#{$posicion}) {
+            display: none;
+        }
+    }
+}
+
+// =====================================================
+// CURSOR DE GATITA CALICÓ, EN HONOR A TORY (Nagely)
+// =====================================================
+
+$cursor-tory: url('images/cursor-gato.png');
+
+// 16 16 = el punto que "pincha" está en el centro de la carita
+body {
+    cursor: $cursor-tory 16 16, auto;
+}
+
+// En enlaces, botones, la lupa y el ☰ también sale Tory
+a,
+button,
+label,
+.menu-hamburguesa,
+#search-btt {
+    cursor: $cursor-tory 16 16, pointer;
+}
+
+// =====================================================
+// PÁGINA ENCUÉNTRANOS: BOCADILLOS CON GATITOS (Nagely)
+// =====================================================
+
+// ---------- Variables ----------
+$cor-rosa: #F4A3A8;
+$cor-papel: #FFFAF3;
+// MAPA: color de los cuadros de cada ficha según su gato
+$cuadros: (
+    calico: #F6D7B8,
+    negro: #F2C4CB,
+    blanco: #C9E3EC
+);
+
+// ---------- Fondo de caritas peludas, en honor a Tory ----------
+.fondo-gatos {
+    background-image: url('images/fondo-gato.svg'), url('images/fondo-gato.svg');
+    background-size: 220px 198px;
+    // Segunda capa desplazada: las caritas quedan al tresbolillo
+    background-position: 0 0, 110px 99px;
+}
+
+// ---------- Rastro de huellitas ----------
+.huellitas {
+    display: flex;
+    justify-content: center;
+    gap: espacio(4);
+
+    img {
+        width: 42px;
+        height: auto;
+    }
+
+    // BUCLE @for: cada huella sube o baja y gira un poco más que la anterior
+    @for $i from 1 through 5 {
+        img:nth-child(#{$i}) {
+            $altura: 0px;
+
+            @if $i % 2 == 0 {
+                $altura: -8px;
+            }
+
+            // OPERADOR: la huella del centro (3) va recta
+            transform: translateY($altura) rotate(($i - 3) * 10deg);
+        }
+    }
+}
+
+// ---------- Rejilla de fichas ----------
+.info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: espacio(5);
+
+    // Ficha: fondo de cuadros con el bocadillo y el gatito
+    &__tarjeta {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: espacio(4) espacio(4) 0;
+        border-radius: $radio-grande;
+        overflow: hidden;
+        box-shadow: $sombra;
+        // Cuadros vichy: dos rayas blancas semitransparentes que se cruzan
+        background-image:
+            linear-gradient(90deg, rgba($cor-branco, 0.45) 50%, transparent 50%),
+            linear-gradient(rgba($cor-branco, 0.45) 50%, transparent 50%);
+        background-size: 26px 26px;
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+
+    // Bocadillo de cómic
+    &__bocadillo {
+        position: relative;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: espacio(2);
+        padding: espacio(4) espacio(4) espacio(5);
+        background-color: $cor-papel;
+        border: 4px solid $cor-marrom;
+        border-radius: 30px;
+
+        // Piquito del bocadillo, apuntando al gatito
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: -17px;
+            right: 52%;
+            width: 28px;
+            height: 28px;
+            background-color: $cor-papel;
+            border-right: 4px solid $cor-marrom;
+            border-bottom: 4px solid $cor-marrom;
+            transform: rotate(45deg) skew(10deg, 10deg);
+        }
+    }
+
+    // Gatito que se asoma saludando
+    &__gato {
+        position: relative;
+        z-index: 1;
+        align-self: flex-end;
+        display: block;
+        width: 150px;
+        height: auto;
+        margin: espacio(-2) 4% 0 0;
+    }
+
+    &__cabeza {
+        display: flex;
+        align-items: center;
+        gap: espacio(3);
+    }
+
+    &__icono {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background-color: $cor-crema;
+
+        img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+    }
+
+    &__titulo {
+        font-family: $fonte-titulos;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $cor-marrom;
+    }
+
+    &__destacado {
+        font-family: $fonte-titulos;
+        font-weight: 500;
+        font-size: 1.2rem;
+    }
+
+    &__lista {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: espacio(2);
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: espacio(2);
+        }
+    }
+
+    &__nota {
+        margin-top: auto;
+        padding: espacio(2) espacio(3);
+        border-radius: 15px;
+        background-color: rgba($cor-rosa, 0.25);
+        font-size: 1.1rem;
+    }
+
+    &__boton {
+        align-self: center;
+        margin-top: auto;
+        padding: espacio(2) espacio(4);
+        border-radius: $radio-grande;
+        background-color: $cor-marrom;
+        color: $cor-branco;
+        font-family: $fonte-titulos;
+        font-size: 1.05rem;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: $cor-hover;
+        }
+    }
+}
+
+// BUCLE: color de los cuadros de cada ficha
+@each $gato, $color in $cuadros {
+    .info__tarjeta--#{$gato} {
+        background-color: $color;
+    }
+}
+
+// ---------- Horario con puntitos, como una carta ----------
+.horario {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: espacio(2);
+
+    li {
+        display: flex;
+        align-items: baseline;
+        gap: espacio(2);
+
+        // Línea de puntos entre el día y la hora
+        &::after {
+            content: "";
+            order: 2;
+            flex-grow: 1;
+            border-bottom: 2px dotted rgba($cor-marrom, 0.35);
+        }
+    }
+
+    &__dia {
+        order: 1;
+    }
+
+    &__hora {
+        order: 3;
+        white-space: nowrap;
+        font-family: $fonte-titulos;
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+}
+
+// ---------- Cartel de los gatos ----------
+.cartel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: espacio(3);
+    padding: espacio(4) espacio(5);
+    border: 3px dashed $cor-hover;
+    border-radius: $radio-grande;
+    background-color: rgba($cor-crema, 0.7);
+    color: $cor-marrom;
+    font-size: 1.3rem;
+    text-align: center;
+
+    &__gato {
+        width: 110px;
+        height: auto;
+    }
+
+    a {
+        color: $cor-hover;
+        font-family: $fonte-titulos;
+        font-weight: 500;
+
+        &:hover {
+            color: $cor-marrom;
+        }
+    }
+}
+
+// ---------- TABLET ----------
+@media screen and (max-width: $breakpoint-tablet) {
+    .info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// ---------- MÓVIL ----------
+@media screen and (max-width: $breakpoint-movil) {
+    .info {
+        grid-template-columns: 1fr;
+
+        &__gato {
+            width: 120px;
+        }
+    }
+
+    .cartel {
+        flex-direction: column;
+    }
+}
+
+// =====================================================
+// PÁGINA CONTACTO: FORMULARIO EN BOCADILLO (Nagely)
+// =====================================================
+
+// ---------- Rejilla: formulario a la izquierda, datos a la derecha ----------
+.contacto {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: espacio(5);
+    align-items: start;
+
+    &__lado {
+        display: flex;
+        flex-direction: column;
+        gap: espacio(4);
+    }
+}
+
+// Gatito más pequeño para las fichas estrechas
+.info__gato--pequeno {
+    width: 120px;
+}
+
+// ---------- Formulario ----------
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: espacio(3) espacio(4);
+
+    &__campo {
+        display: flex;
+        flex-direction: column;
+        gap: espacio(1);
+
+        // Este campo ocupa las dos columnas
+        &--ancho {
+            grid-column: 1 / -1;
+        }
+    }
+
+    label {
+        font-family: $fonte-titulos;
+        font-weight: 500;
+        font-size: 1.05rem;
+    }
+
+    input,
+    select,
+    textarea {
+        font: inherit;
+        font-size: 1.15rem;
+        padding: espacio(2) espacio(3);
+        border: 3px solid #E7D3BF;
+        border-radius: 18px;
+        background-color: $cor-branco;
+        color: $cor-marrom;
+        outline: none;
+        transition: border-color 0.3s ease;
+
+        // Al escribir, el borde se pone marrón claro
+        &:focus {
+            border-color: $cor-hover;
+        }
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    &__check {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: espacio(2);
+        font-family: inherit;
+        font-size: 1.1rem;
+
+        input {
+            width: 20px;
+            height: 20px;
+            accent-color: $cor-hover;
+        }
+    }
+
+    &__boton {
+        grid-column: 1 / -1;
+        justify-self: center;
+        padding: espacio(2) espacio(6);
+        border: none;
+        border-radius: $radio-grande;
+        background-color: $cor-marrom;
+        color: $cor-branco;
+        font-family: $fonte-titulos;
+        font-size: 1.15rem;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: $cor-hover;
+        }
+    }
+}
+
+// ---------- Fichas de datos ----------
+.dato {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    padding: espacio(3) espacio(4);
+    background-color: $cor-papel;
+    border: 4px solid $cor-marrom;
+    border-radius: $radio-grande;
+    color: $cor-marrom;
+    font-size: 1.2rem;
+
+    &__icono {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+
+        img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+    }
+
+    strong {
+        display: block;
+        font-family: $fonte-titulos;
+        font-weight: 600;
+        font-size: 1.15rem;
+    }
+}
+
+// BUCLE: el círculo de cada dato usa el color de su gato
+@each $gato, $color in $cuadros {
+    .dato--#{$gato} .dato__icono {
+        background-color: $color;
+    }
+}
+
+// ---------- TABLET ----------
+@media screen and (max-width: $breakpoint-tablet) {
+    .contacto {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---------- MÓVIL ----------
+@media screen and (max-width: $breakpoint-movil) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+// =====================================================
+// PÁGINA SOBRE NOSOTROS: FAMILIA GATUNA Y NOTAS (Nagely)
+// =====================================================
+
+// MAPA: color del marco de cada gato de la casa
+$colores-gatos: (
+    canela: #D9822B,
+    luna: #2E2624,
+    nube: #FFFFFF,
+    mochi: #8E8C92,
+    churro: #6B4A3A,
+    bombon: #7A4A2A,
+    tory: #E9A15B
+);
+
+// ---------- Títulos de sección ----------
+.seccion__titulo {
+    margin-bottom: espacio(4);
+    font-family: $fonte-titulos;
+    font-size: 2rem;
+    font-weight: 500;
+    color: $cor-marrom;
+    text-align: center;
+}
+
+// ---------- Fichas Polaroid de los gatos ----------
+.familia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: espacio(5);
+}
+
+.michi {
+    position: relative;
+    // OPERADOR: 4 fichas por fila restando los 3 huecos de 25px
+    width: calc((100% - #{espacio(5) * 3}) / 4);
+    display: flex;
+    flex-direction: column;
+    gap: espacio(2);
+    padding: espacio(3) espacio(3) espacio(4);
+    background-color: $cor-papel;
+    border: 5px solid $cor-marrom;
+    border-radius: $radio-grande;
+    box-shadow: $sombra;
+    color: $cor-marrom;
+    transition: transform 0.3s ease;
+
+    // Un poquito torcidas, como fotos pegadas en la pared
+    &:nth-child(odd) {
+        transform: rotate(-1.5deg);
+    }
+
+    &:nth-child(even) {
+        transform: rotate(1.5deg);
+    }
+
+    &:hover {
+        transform: rotate(0) translateY(-6px);
+    }
+
+    &__foto {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 18px;
+    }
+
+    &__nombre {
+        display: flex;
+        align-items: center;
+        gap: espacio(2);
+        font-family: $fonte-titulos;
+        font-size: 1.45rem;
+        font-weight: 600;
+    }
+
+    &__patita {
+        width: 26px;
+        height: 26px;
+    }
+
+    &__raza {
+        align-self: flex-start;
+        padding: 2px espacio(3);
+        border-radius: $radio-grande;
+        background-color: $cor-crema;
+        font-size: 1rem;
+    }
+
+    &__desc {
+        font-size: 1.15rem;
+        line-height: 1.3;
+    }
+
+    // Etiqueta rosa de "Busca hogar"
+    &__etiqueta {
+        position: absolute;
+        top: espacio(4);
+        left: espacio(-2);
+        padding: espacio(1) espacio(3);
+        border-radius: $radio-grande;
+        background-color: $cor-rosa;
+        color: $cor-marrom;
+        font-family: $fonte-titulos;
+        font-weight: 500;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        transform: rotate(-6deg);
+    }
+}
+
+// BUCLE: cada ficha con el marco del color de su gato
+@each $gato, $color in $colores-gatos {
+    .michi--#{$gato} {
+        border-color: $color;
+    }
+}
+
+// Tory: naranja con anillo negro + ficha blanca = sus tres colores de calicó
+.michi--tory {
+    box-shadow: 0 0 0 4px #2F2A28, $sombra;
+}
+
+// ---------- Notas con el gatito agarrado arriba ----------
+.nota {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // El gatito se asoma y apoya las patitas en el borde
+    &__gato {
+        position: relative;
+        z-index: 2;
+        width: 130px;
+        margin-bottom: -26px;
+    }
+
+    &__papel {
+        position: relative;
+        width: 100%;
+        flex-grow: 1;
+        padding: espacio(7) espacio(5) espacio(5);
+        border-radius: $radio-grande;
+        text-align: center;
+        color: $cor-marrom;
+        box-shadow: $sombra;
+        font-size: 1.2rem;
+        line-height: 1.4;
+
+        // Línea de puntadas, como si la nota estuviera cosida
+        &::before {
+            content: "";
+            position: absolute;
+            inset: espacio(2);
+            border: 2px dashed rgba($cor-marrom, 0.35);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+    }
+
+    &__titulo {
+        margin-bottom: espacio(2);
+        font-family: $fonte-titulos;
+        font-size: 1.45rem;
+        font-weight: 600;
+    }
+
+    // Nota ancha (Nuestra historia): gatito a la izquierda y texto alineado
+    &--ancha {
+        .nota__gato {
+            align-self: flex-start;
+            margin-left: 8%;
+        }
+
+        .nota__papel {
+            padding: espacio(7) espacio(8) espacio(6);
+            text-align: left;
+            font-size: 1.3rem;
+        }
+    }
+}
+
+// BUCLE: el papel de cada nota con el color de su gato (mapa de Encuéntranos)
+@each $gato, $color in $cuadros {
+    .nota--#{$gato} .nota__papel {
+        background-color: $color;
+    }
+}
+
+.cuidados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: espacio(5);
+}
+
+// ---------- TABLET ----------
+@media screen and (max-width: $breakpoint-tablet) {
+    .michi {
+        width: calc((100% - #{espacio(5)}) / 2);
+    }
+
+    .cuidados {
+        grid-template-columns: 1fr;
+        gap: espacio(8);
+    }
+}
+
+// ---------- MÓVIL ----------
+@media screen and (max-width: $breakpoint-movil) {
+    .michi {
+        width: 100%;
+    }
+
+    .nota--ancha .nota__papel {
+        padding: espacio(7) espacio(4) espacio(5);
+    }
+}
+
+// =====================================================
+// BUSCADOR FUNCIONAL (Nagely)
+// =====================================================
+
+// La lista de resultados se coloca justo debajo del buscador
+search {
+    position: relative;
+
+    // Lista de sugerencias (la crea js/buscador.js)
+    .buscador__resultados {
+        display: none;
+        position: absolute;
+        top: calc(100% + #{espacio(2)});
+        left: 0;
+        z-index: 20;
+        width: max(100%, 260px);
+        list-style: none;
+        padding: espacio(2);
+        background-color: $cor-papel;
+        border: 3px solid $cor-marrom;
+        border-radius: 18px;
+        box-shadow: $sombra;
+
+        // Se abre cuando hay algo escrito
+        &--abierto {
+            display: block;
+        }
+
+        // Quitamos el estilo de botón marrón que el menú da a los <li>
+        li {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 12px;
+        }
+
+        a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: espacio(2);
+            padding: espacio(2) espacio(3);
+            border-radius: 12px;
+            color: $cor-marrom;
+            font-family: 'Patrick Hand', $fonte-principal;
+            font-size: 1.1rem;
+
+            &:hover {
+                background-color: $cor-crema;
+                color: $cor-marrom;
+            }
+        }
+    }
+
+    .buscador__seccion {
+        padding: 0 espacio(2);
+        border-radius: $radio-grande;
+        background-color: $cor-crema;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .buscador__vacio {
+        padding: espacio(2) espacio(3);
+        color: $cor-marrom;
+        font-family: 'Patrick Hand', $fonte-principal;
+    }
+
+    input {
+        padding: 0 espacio(3);
+    }
+}
+
+// Ficha encontrada: late un momento para que la veas
+@keyframes latido {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba($cor-hover, 0);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba($cor-hover, 0.45);
+    }
+}
+
+.resaltado {
+    animation: latido 1s ease 3;
 }

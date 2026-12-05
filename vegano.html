@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+        <script src="js/buscador.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Productos Veganos</title>
 </head>
-<body>
+<body class="fondo-gatos">
     <header>
         <nav>
             <div class = "menu-izq">
@@ -29,15 +30,160 @@
                     <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
                 </ul>
             </div>
-            <button class="menu-hamburguesa">
-                ☰
-            </button>
+            <!-- Botón ☰ que abre el menú en tablet y móvil, solo con CSS (Sabrina) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-hamburguesa">☰</label>
+            <ul class="menu-desplegable">
+                <li><a href="index.html">Hogar</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="vegano.html">Vegano</a></li>
+                <li><a href="cafeteria.html">Cafetería</a></li>
+                <li><a href="encuentranos.html">Encuéntranos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+            </ul>
         </nav>        
     </header> 
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== CABECERA DE LA PÁGINA (Nagely) ========== -->
+        <section class="pagina-cabecera">
+            <h1>Rincón vegano</h1>
+            <p>Opciones 100 % vegetales, preparadas con el mismo cariño que el resto de nuestra carta. Si tienes alguna alergia, avísanos y te recomendamos.</p>
+        </section>
+
+        <!-- ========== BEBIDAS VEGETALES ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🥤 Bebidas vegetales</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-chai-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-chai-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-chai.jpg" alt="Chai latte de avena">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Chai latte de avena</h3>
+                        <p class="producto__desc">Té negro con especias cálidas y bebida de avena, suave y ligeramente dulce. Perfecto para las tardes de frío.</p>
+                        <span class="producto__precio">3,80 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-golden-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-golden-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-golden.jpg" alt="Golden latte de cúrcuma">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Golden latte</h3>
+                        <p class="producto__desc">Cúrcuma y jengibre con bebida de coco, con un toque especiado y reconfortante.</p>
+                        <span class="producto__precio">3,90 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-batido-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-batido-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-batido.jpg" alt="Batido de frutas">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Batido de frutas</h3>
+                        <p class="producto__desc">Fruta fresca batida al momento con bebida vegetal. Pregunta por el sabor del día.</p>
+                        <span class="producto__precio">4,50 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== PLATOS ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🥗 Platos</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-bowl-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-bowl-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-bowl.jpg" alt="Bowl de arroz con forma de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Bowl gatuno</h3>
+                        <p class="producto__desc">Arroz, tofu marinado y verduras de temporada, con una salsa suave de sésamo.</p>
+                        <span class="producto__precio">9,50 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-hummus-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-hummus-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-hummus.jpg" alt="Tostada de hummus">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Tostada de hummus</h3>
+                        <p class="producto__desc">Pan de masa madre con nuestro hummus casero y un chorrito de aceite de oliva.</p>
+                        <span class="producto__precio">6,20 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-onigiri-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-onigiri-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-onigiri.jpg" alt="Onigiri con forma de gato">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Onigiri de gatito</h3>
+                        <p class="producto__desc">Arroz japonés con alga nori y relleno de verduras. Ligeros y perfectos para picar.</p>
+                        <span class="producto__precio">5,50 €</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== DULCES VEGANOS ========== -->
+        <section class="catalogo">
+            <h2 class="catalogo__titulo">🧁 Dulces veganos</h2>
+            <div class="catalogo__grid">
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-galletas-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-galletas-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-galletas.jpg" alt="Galletas de avena y plátano">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Galletas de avena</h3>
+                        <p class="producto__desc">Avena y plátano maduro, sin azúcar añadido. Tiernas por dentro y muy aromáticas.</p>
+                        <span class="producto__precio">2,50 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-cupcake-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-cupcake-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-cupcake.jpg" alt="Cupcake de chocolate">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Cupcake de chocolate</h3>
+                        <p class="producto__desc">Bizcocho de cacao con crema vegetal, esponjoso y nada empalagoso.</p>
+                        <span class="producto__precio">3,20 €</span>
+                    </div>
+                </article>
+
+                <article class="producto">
+                    <div class="producto__fotos">
+                        <img class="producto__img producto__img--2" src="images/veg-bananabread-2.jpg" alt="">
+                        <img class="producto__img producto__img--3" src="images/veg-bananabread-3.jpg" alt="">
+                        <img class="producto__img producto__img--principal" src="images/veg-bananabread.jpg" alt="Banana bread">
+                    </div>
+                    <div class="producto__info">
+                        <h3 class="producto__nombre">Banana bread</h3>
+                        <p class="producto__desc">Bizcocho de plátano con nueces y un toque de canela. Te lo servimos templado si quieres.</p>
+                        <span class="producto__precio">3,40 €</span>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
     <footer>

@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+        <script src="js/buscador.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Patrick+Hand&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Sobre Nosotros</title>
 </head>
-<body>
+<body class="fondo-gatos">
     <header>
         <nav>
             <div class = "menu-izq">
@@ -29,15 +30,123 @@
                     <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
                 </ul>
             </div>
-            <button class="menu-hamburguesa">
-                ☰
-            </button>
+            <!-- Botón ☰ que abre el menú en tablet y móvil, solo con CSS (Sabrina) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-hamburguesa">☰</label>
+            <ul class="menu-desplegable">
+                <li><a href="index.html">Hogar</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="vegano.html">Vegano</a></li>
+                <li><a href="cafeteria.html">Cafetería</a></li>
+                <li><a href="encuentranos.html">Encuéntranos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+            </ul>
         </nav>        
     </header> 
     <main>
-        <!-- implementacion nagely -->
-         <section>
-            <!-- implementacion nagely -->
+        <!-- ========== CABECERA DE LA PÁGINA (Nagely) ========== -->
+        <section class="pagina-cabecera">
+            <h1>Sobre nosotros</h1>
+            <p>Un café pequeño, hecho con cariño, donde los gatos son los verdaderos dueños de la casa.</p>
+        </section>
+
+        <!-- ========== NUESTRA HISTORIA (Nagely) ========== -->
+        <section>
+            <article class="nota nota--calico nota--ancha">
+                <img class="nota__gato" src="images/gato-calico-asomado.svg" alt="Gatita calicó asomada">
+                <div class="nota__papel">
+                    <h2 class="nota__titulo">Nuestra historia</h2>
+                    <p>Abrimos nuestras puertas con una idea sencilla: que tomar un café pudiera ser también un rato de calma. Empezamos con una mesa, una cafetera y una gatita calicó muy peluda que se sentaba en cada silla libre. Hoy somos un poco más grandes, pero seguimos igual: café recién hecho, dulces de la casa y gatos que deciden cuándo quieren mimos.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ========== LA FAMILIA GATUNA (Nagely) ========== -->
+        <section>
+            <h2 class="seccion__titulo">La familia gatuna</h2>
+            <div class="familia">
+                <article class="michi michi--canela">
+                    <img class="michi__foto" src="images/gato-canela.jpg" alt="Canela, gato atigrada naranja">
+                    <h3 class="michi__nombre">Canela</h3>
+                    <span class="michi__raza">Atigrada naranja</span>
+                    <p class="michi__desc">La primera en salir a saludar cuando se abre la puerta.</p>
+                </article>
+
+                <article class="michi michi--luna">
+                    <img class="michi__foto" src="images/gato-luna.jpg" alt="Luna, gato negra">
+                    <h3 class="michi__nombre">Luna</h3>
+                    <span class="michi__raza">Negra</span>
+                    <p class="michi__desc">Su sitio favorito es la estantería de las tazas.</p>
+                </article>
+
+                <article class="michi michi--nube">
+                    <img class="michi__foto" src="images/gato-nube.jpg" alt="Nube, gato blanca y peluda">
+                    <h3 class="michi__nombre">Nube</h3>
+                    <span class="michi__raza">Blanca y peluda</span>
+                    <p class="michi__desc">Se pasa la tarde al sol de la ventana.</p>
+                </article>
+
+                <article class="michi michi--mochi">
+                    <span class="michi__etiqueta">Busca hogar 💛</span>
+                    <img class="michi__foto" src="images/gato-mochi.jpg" alt="Mochi, gato gris atigrado">
+                    <h3 class="michi__nombre">Mochi</h3>
+                    <span class="michi__raza">Gris atigrado</span>
+                    <p class="michi__desc">No hay cordón que se le resista.</p>
+                </article>
+
+                <article class="michi michi--churro">
+                    <img class="michi__foto" src="images/gato-churro.jpg" alt="Churro, gato siamés">
+                    <h3 class="michi__nombre">Churro</h3>
+                    <span class="michi__raza">Siamés</span>
+                    <p class="michi__desc">El más hablador de la casa.</p>
+                </article>
+
+                <article class="michi michi--bombon">
+                    <span class="michi__etiqueta">Busca hogar 💛</span>
+                    <img class="michi__foto" src="images/gato-bombon.jpg" alt="Bombón, gato carey">
+                    <h3 class="michi__nombre">Bombón</h3>
+                    <span class="michi__raza">Carey</span>
+                    <p class="michi__desc">Tímida al principio, pero luego no se separa de ti.</p>
+                </article>
+
+                <article class="michi michi--tory">
+                    <img class="michi__foto" src="images/gato-tory.jpg" alt="Tory, gato calicó">
+                    <h3 class="michi__nombre">Tory <img class="michi__patita" src="images/huella-calico.png" alt=""></h3>
+                    <span class="michi__raza">Calicó</span>
+                    <p class="michi__desc">Peluda, curiosa y siempre en la silla más cómoda.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== CÓMO CUIDAMOS DE ELLOS (Nagely) ========== -->
+        <section>
+            <h2 class="seccion__titulo">Cómo cuidamos de ellos</h2>
+            <div class="cuidados">
+                <article class="nota nota--negro">
+                    <img class="nota__gato" src="images/gato-negro-asomado.svg" alt="">
+                    <div class="nota__papel">
+                        <h3 class="nota__titulo">Veterinario</h3>
+                        <p>Cada martes por la mañana pasan su revisión, por eso abrimos un poco más tarde.</p>
+                    </div>
+                </article>
+
+                <article class="nota nota--blanco">
+                    <img class="nota__gato" src="images/gato-blanco-asomado.svg" alt="">
+                    <div class="nota__papel">
+                        <h3 class="nota__titulo">Su rincón</h3>
+                        <p>Tienen zonas solo para ellos, donde pueden descansar sin que nadie los moleste.</p>
+                    </div>
+                </article>
+
+                <article class="nota nota--calico">
+                    <img class="nota__gato" src="images/gato-calico-asomado.svg" alt="">
+                    <div class="nota__papel">
+                        <h3 class="nota__titulo">Adopción</h3>
+                        <p>Colaboramos con una protectora para que cada gato encuentre su familia.</p>
+                    </div>
+                </article>
+            </div>
         </section>
     </main>
     <footer>
