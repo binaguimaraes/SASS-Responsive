@@ -11,9 +11,9 @@ $cor-marrom: #493323;
 $cor-hover: #A66A45;
 $cor-branco: #ffffff;
 $fonte-principal: 'Gaegu', sans-serif;
-$espaciado-base: 5px;
-$breakpoint-tablet: 1024px;
-$breakpoint-movil: 600px;
+$espaciado-base: 0.3125rem;
+$breakpoint-tablet: 64em; // 1024px
+$breakpoint-movil: 37.5em; // 600px
 $menus: menu-izq, menu-drch;
 
 
@@ -46,7 +46,7 @@ body {
 // ---------- Cabecera y menú (Sabrina) ----------
 header {
     width: 100%;
-    height: 85px;
+    height: 5.3125rem;
     justify-content: space-between;
 }
 
@@ -69,8 +69,8 @@ nav {
     ul {
         li {
             background-color: $cor-marrom;
-            border-radius: 25px;
-            padding: 10px 15px;
+            border-radius: 1.5625rem;
+            padding: 0.625rem 0.9375rem;
         }
     }
 }
@@ -79,13 +79,13 @@ nav {
     grid-column: 1;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 0.9375rem;
 
     ul {
         list-style: none;
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 0.9375rem;
     }
 }
 
@@ -96,14 +96,14 @@ nav {
     ul {
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 0.9375rem;
         list-style: none;
     }
 }
 
 .logo {
     img {
-        width: 50px;
+        width: 3.125rem;
     }
 }
 
@@ -111,12 +111,12 @@ search {
     grid-column: 2;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 0.3125rem;
     margin: 0 auto;
 
     input {
-        width: 180px;
-        border-radius: 25px;
+        width: 11.25rem;
+        border-radius: 1.5625rem;
     }
 }
 
@@ -128,7 +128,7 @@ search {
     cursor: pointer;
 
     img {
-        width: 20px;
+        width: 1.25rem;
     }
 
     &:hover {
@@ -147,10 +147,10 @@ search {
 
     nav {
         display: grid;
-        grid-template-columns: auto auto 180px auto auto;
+        grid-template-columns: auto auto 11.25rem auto auto;
         align-items: center;
-        gap: 10px;
-        column-gap: 50px;
+        gap: 0.625rem;
+        column-gap: 3.125rem;
     }
 
     .logo {
@@ -163,10 +163,10 @@ search {
 
         ul {
             grid-column: 2;
-            margin-left: -30px;
+            margin-left: -1.875rem;
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 1.875rem;
         }
     }
 
@@ -185,7 +185,7 @@ search {
 
         ul {
             grid-column: 4;
-            margin-right: -30px;
+            margin-right: -1.875rem;
         }
     }
 
@@ -195,7 +195,7 @@ search {
         background: transparent;
         border: none;
         color: $cor-marrom;
-        font-size: 25px;
+        font-size: 1.5625rem;
         cursor: pointer;
     }
 }
@@ -205,7 +205,7 @@ search {
 
     nav {
         grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 10px;
+        gap: 0.625rem;
     }
 
     .logo {
@@ -237,13 +237,13 @@ search {
 footer {
     position: relative;
     width: 100%;
-    padding: 30px 0;
+    padding: 1.875rem 0;
     margin-top: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 1.25rem;
 
     &::before {
         content: "";
@@ -251,7 +251,7 @@ footer {
         top: 0;
         left: 10%;
         width: 80%;
-        border-top: 1px solid $cor-marrom;
+        border-top: 0.0625rem solid $cor-marrom;
     }
 }
 
@@ -290,7 +290,7 @@ footer {
 
 // ---------- Variables del contenido ----------
 $cor-crema: #F3E3D3;
-$radio-grande: 25px;
+$radio-grande: 1.5625rem;
 $alto-tarjeta: 14rem;
 $tarjetas: (
     1: 'desayuno',
@@ -413,7 +413,7 @@ main {
         align-self: flex-start;
         margin-bottom: auto;
         padding: 0.1rem 0.7rem;
-        border: 1px solid $cor-branco;
+        border: 0.0625rem solid $cor-branco;
         border-radius: $radio-grande;
         font-size: 0.9rem;
     }
@@ -521,7 +521,7 @@ main {
 // ---------- Variables ----------
 $fonte-titulos: 'Fredoka', sans-serif;
 // FUNCIÓN rgba(): sombra marrón suave
-$sombra: 0 4px 12px rgba($cor-marrom, 0.15);
+$sombra: 0 0.25rem 0.75rem rgba($cor-marrom, 0.15);
 
 // ---------- Cabecera de cada página ----------
 .pagina-cabecera {
@@ -591,7 +591,7 @@ $sombra: 0 4px 12px rgba($cor-marrom, 0.15);
     transition: transform 0.3s ease;
 
     &:hover {
-        transform: translateY(-5px);
+        transform: translateY(-0.3125rem);
     }
 
     &__img {
@@ -685,7 +685,7 @@ $abanico: (
         width: 56%;
         height: 80%;
         aspect-ratio: auto;
-        border: 4px solid $cor-branco;
+        border: 0.25rem solid $cor-branco;
         border-radius: $radio-grande;
         box-shadow: $sombra;
         transform-origin: 50% 100%;
@@ -763,7 +763,7 @@ header {
         background-color: $cor-marrom;
         color: $cor-branco;
         border-radius: 50%;
-        font-size: 22px;
+        font-size: 1.375rem;
         cursor: pointer;
         user-select: none;
         transition: background-color 0.3s ease, transform 0.3s ease;
@@ -800,8 +800,8 @@ header {
 // oculta Hogar (1), Productos (2) y Encuéntranos (5) (Sabrina)
 $ya-visibles: 1, 2, 5;
 
-// OPERADOR: la tablet empieza en 601px, así en móvil siguen saliendo las 7
-$inicio-tablet: $breakpoint-movil + 1;
+// OPERADOR: la tablet empieza 1px (0.0625em) después del móvil, así en móvil siguen saliendo las 7
+$inicio-tablet: $breakpoint-movil + 0.0625em;
 
 @media screen and (min-width: $inicio-tablet) and (max-width: $breakpoint-tablet) {
     // BUCLE: oculta en el desplegable las opciones que ya se ven arriba
@@ -849,9 +849,9 @@ $cuadros: (
 // ---------- Fondo de caritas peludas, en honor a Tory ----------
 .fondo-gatos {
     background-image: url('images/fondo-gato.svg'), url('images/fondo-gato.svg');
-    background-size: 220px 198px;
+    background-size: 13.75rem 12.375rem;
     // Segunda capa desplazada: las caritas quedan al tresbolillo
-    background-position: 0 0, 110px 99px;
+    background-position: 0 0, 6.875rem 6.1875rem;
 }
 
 // ---------- Rastro de huellitas ----------
@@ -861,17 +861,17 @@ $cuadros: (
     gap: espacio(4);
 
     img {
-        width: 42px;
+        width: 2.625rem;
         height: auto;
     }
 
     // BUCLE @for: cada huella sube o baja y gira un poco más que la anterior
     @for $i from 1 through 5 {
         img:nth-child(#{$i}) {
-            $altura: 0px;
+            $altura: 0;
 
             @if $i % 2 == 0 {
-                $altura: -8px;
+                $altura: -0.5rem;
             }
 
             // OPERADOR: la huella del centro (3) va recta
@@ -899,7 +899,7 @@ $cuadros: (
         background-image:
             linear-gradient(90deg, rgba($cor-branco, 0.45) 50%, transparent 50%),
             linear-gradient(rgba($cor-branco, 0.45) 50%, transparent 50%);
-        background-size: 26px 26px;
+        background-size: 1.625rem 1.625rem;
         font-size: 1.25rem;
         line-height: 1.35;
     }
@@ -913,20 +913,20 @@ $cuadros: (
         gap: espacio(2);
         padding: espacio(4) espacio(4) espacio(5);
         background-color: $cor-papel;
-        border: 4px solid $cor-marrom;
-        border-radius: 30px;
+        border: 0.25rem solid $cor-marrom;
+        border-radius: 1.875rem;
 
         // Piquito del bocadillo, apuntando al gatito
         &::after {
             content: "";
             position: absolute;
-            bottom: -17px;
+            bottom: -1.0625rem;
             right: 52%;
-            width: 28px;
-            height: 28px;
+            width: 1.75rem;
+            height: 1.75rem;
             background-color: $cor-papel;
-            border-right: 4px solid $cor-marrom;
-            border-bottom: 4px solid $cor-marrom;
+            border-right: 0.25rem solid $cor-marrom;
+            border-bottom: 0.25rem solid $cor-marrom;
             transform: rotate(45deg) skew(10deg, 10deg);
         }
     }
@@ -937,7 +937,7 @@ $cuadros: (
         z-index: 1;
         align-self: flex-end;
         display: block;
-        width: 150px;
+        width: 9.375rem;
         height: auto;
         margin: espacio(-2) 4% 0 0;
     }
@@ -952,14 +952,14 @@ $cuadros: (
         flex-shrink: 0;
         display: grid;
         place-items: center;
-        width: 64px;
-        height: 64px;
+        width: 4rem;
+        height: 4rem;
         border-radius: 50%;
         background-color: $cor-crema;
 
         img {
-            width: 48px;
-            height: 48px;
+            width: 3rem;
+            height: 3rem;
             object-fit: contain;
         }
     }
@@ -993,7 +993,7 @@ $cuadros: (
     &__nota {
         margin-top: auto;
         padding: espacio(2) espacio(3);
-        border-radius: 15px;
+        border-radius: 0.9375rem;
         background-color: rgba($cor-rosa, 0.25);
         font-size: 1.1rem;
     }
@@ -1039,7 +1039,7 @@ $cuadros: (
             content: "";
             order: 2;
             flex-grow: 1;
-            border-bottom: 2px dotted rgba($cor-marrom, 0.35);
+            border-bottom: 0.125rem dotted rgba($cor-marrom, 0.35);
         }
     }
 
@@ -1064,7 +1064,7 @@ $cuadros: (
     flex-wrap: wrap;
     gap: espacio(3);
     padding: espacio(4) espacio(5);
-    border: 3px dashed $cor-hover;
+    border: 0.1875rem dashed $cor-hover;
     border-radius: $radio-grande;
     background-color: rgba($cor-crema, 0.7);
     color: $cor-marrom;
@@ -1072,7 +1072,7 @@ $cuadros: (
     text-align: center;
 
     &__gato {
-        width: 110px;
+        width: 6.875rem;
         height: auto;
     }
 
@@ -1100,7 +1100,7 @@ $cuadros: (
         grid-template-columns: 1fr;
 
         &__gato {
-            width: 120px;
+            width: 7.5rem;
         }
     }
 
@@ -1129,7 +1129,7 @@ $cuadros: (
 
 // Gatito más pequeño para las fichas estrechas
 .info__gato--pequeno {
-    width: 120px;
+    width: 7.5rem;
 }
 
 // ---------- Formulario ----------
@@ -1161,8 +1161,8 @@ $cuadros: (
         font: inherit;
         font-size: 1.15rem;
         padding: espacio(2) espacio(3);
-        border: 3px solid #E7D3BF;
-        border-radius: 18px;
+        border: 0.1875rem solid #E7D3BF;
+        border-radius: 1.125rem;
         background-color: $cor-branco;
         color: $cor-marrom;
         outline: none;
@@ -1175,7 +1175,7 @@ $cuadros: (
     }
 
     textarea {
-        min-height: 120px;
+        min-height: 7.5rem;
         resize: vertical;
     }
 
@@ -1188,8 +1188,8 @@ $cuadros: (
         font-size: 1.1rem;
 
         input {
-            width: 20px;
-            height: 20px;
+            width: 1.25rem;
+            height: 1.25rem;
             accent-color: $cor-hover;
         }
     }
@@ -1220,7 +1220,7 @@ $cuadros: (
     gap: espacio(3);
     padding: espacio(3) espacio(4);
     background-color: $cor-papel;
-    border: 4px solid $cor-marrom;
+    border: 0.25rem solid $cor-marrom;
     border-radius: $radio-grande;
     color: $cor-marrom;
     font-size: 1.2rem;
@@ -1229,13 +1229,13 @@ $cuadros: (
         flex-shrink: 0;
         display: grid;
         place-items: center;
-        width: 60px;
-        height: 60px;
+        width: 3.75rem;
+        height: 3.75rem;
         border-radius: 50%;
 
         img {
-            width: 44px;
-            height: 44px;
+            width: 2.75rem;
+            height: 2.75rem;
             object-fit: contain;
         }
     }
@@ -1311,7 +1311,7 @@ $colores-gatos: (
     gap: espacio(2);
     padding: espacio(3) espacio(3) espacio(4);
     background-color: $cor-papel;
-    border: 5px solid $cor-marrom;
+    border: 0.3125rem solid $cor-marrom;
     border-radius: $radio-grande;
     box-shadow: $sombra;
     color: $cor-marrom;
@@ -1327,14 +1327,14 @@ $colores-gatos: (
     }
 
     &:hover {
-        transform: rotate(0) translateY(-6px);
+        transform: rotate(0) translateY(-0.375rem);
     }
 
     &__foto {
         width: 100%;
         aspect-ratio: 4 / 5;
         object-fit: cover;
-        border-radius: 18px;
+        border-radius: 1.125rem;
     }
 
     &__nombre {
@@ -1347,13 +1347,13 @@ $colores-gatos: (
     }
 
     &__patita {
-        width: 26px;
-        height: 26px;
+        width: 1.625rem;
+        height: 1.625rem;
     }
 
     &__raza {
         align-self: flex-start;
-        padding: 2px espacio(3);
+        padding: 0.125rem espacio(3);
         border-radius: $radio-grande;
         background-color: $cor-crema;
         font-size: 1rem;
@@ -1376,7 +1376,7 @@ $colores-gatos: (
         font-family: $fonte-titulos;
         font-weight: 500;
         font-size: 0.95rem;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 0.1875rem 0.5rem rgba(0, 0, 0, 0.15);
         transform: rotate(-6deg);
     }
 }
@@ -1390,7 +1390,7 @@ $colores-gatos: (
 
 // Tory: naranja con anillo negro + ficha blanca = sus tres colores de calicó
 .michi--tory {
-    box-shadow: 0 0 0 4px #2F2A28, $sombra;
+    box-shadow: 0 0 0 0.25rem #2F2A28, $sombra;
 }
 
 // ---------- Notas con el gatito agarrado arriba ----------
@@ -1404,8 +1404,8 @@ $colores-gatos: (
     &__gato {
         position: relative;
         z-index: 2;
-        width: 130px;
-        margin-bottom: -26px;
+        width: 8.125rem;
+        margin-bottom: -1.625rem;
     }
 
     &__papel {
@@ -1425,8 +1425,8 @@ $colores-gatos: (
             content: "";
             position: absolute;
             inset: espacio(2);
-            border: 2px dashed rgba($cor-marrom, 0.35);
-            border-radius: 18px;
+            border: 0.125rem dashed rgba($cor-marrom, 0.35);
+            border-radius: 1.125rem;
             pointer-events: none;
         }
     }
@@ -1504,12 +1504,12 @@ search {
         top: calc(100% + #{espacio(2)});
         left: 0;
         z-index: 20;
-        width: max(100%, 260px);
+        width: max(100%, 16.25rem);
         list-style: none;
         padding: espacio(2);
         background-color: $cor-papel;
-        border: 3px solid $cor-marrom;
-        border-radius: 18px;
+        border: 0.1875rem solid $cor-marrom;
+        border-radius: 1.125rem;
         box-shadow: $sombra;
 
         // Se abre cuando hay algo escrito
@@ -1521,7 +1521,7 @@ search {
         li {
             background-color: transparent;
             padding: 0;
-            border-radius: 12px;
+            border-radius: 0.75rem;
         }
 
         a {
@@ -1530,7 +1530,7 @@ search {
             align-items: center;
             gap: espacio(2);
             padding: espacio(2) espacio(3);
-            border-radius: 12px;
+            border-radius: 0.75rem;
             color: $cor-marrom;
             font-family: 'Patrick Hand', $fonte-principal;
             font-size: 1.1rem;
@@ -1567,7 +1567,7 @@ search {
         box-shadow: 0 0 0 0 rgba($cor-hover, 0);
     }
     50% {
-        box-shadow: 0 0 0 10px rgba($cor-hover, 0.45);
+        box-shadow: 0 0 0 0.625rem rgba($cor-hover, 0.45);
     }
 }
 
@@ -1586,6 +1586,6 @@ search {
         grid-column: 1 / -1;
         justify-self: center;
         // OPERADOR: mismo ancho que una columna (la mitad menos medio hueco)
-        width: calc(50% - #{espacio(5) / 2});
+        width: calc(50% - #{espacio(5) * 0.5});
     }
 }
